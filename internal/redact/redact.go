@@ -102,3 +102,8 @@ func (r Result) Summary() string {
 	}
 	return s
 }
+
+var placeholder = regexp.MustCompile(`\[(EMAIL|PHONE|RUT|CARD)_\d+\]`)
+
+// HasPlaceholder reports whether s contains a token produced by Text.
+func HasPlaceholder(s string) bool { return placeholder.MatchString(s) }
