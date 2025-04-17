@@ -105,8 +105,8 @@ func (s *Service) Process(ctx context.Context, name, mimeType string, data []byt
 
 		lastErr = err
 		log.Warn("invalid model output", "attempt", attempt, "err", err)
-		// Same redacted text, plus what was wrong. The model fixes most
-		// date-format and currency mistakes on the second try.
+		// Same redacted text, plus what was wrong, so the next try is not
+		// a blind repeat of the same prompt.
 		prompt = instructions + red.Text + "\n\nYour previous answer was rejected: " + err.Error() + "\nReturn the corrected JSON only."
 	}
 	return Record{}, fmt.Errorf("%w after %d attempts: %v", ErrInvalidOutput, max, lastErr)
